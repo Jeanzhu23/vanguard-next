@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TIERS, ANNUAL, PACKAGES, GIFT_CARDS } from "@/lib/site";
+import { TIERS, ANNUAL, PACKAGES, GIFT_CARDS, CORPORATE_PACKS, CORPORATE_TERMS } from "@/lib/site";
 
 export const metadata = {
   title: "Membership & Simulator Packages",
@@ -71,10 +71,42 @@ export default function Membership() {
           <p style={{ textAlign: "center", marginTop: 22 }}>
             <a href={GIFT_CARDS} target="_blank" rel="noopener" className="btn btn-ghost">Buy a gift card →</a>
           </p>
-          <p style={{ textAlign: "center", marginTop: 18, color: "var(--bone-dim)", fontSize: 15 }}>
-            Buying for a company? Corporate packs put 50–200 pooled hours on one account for your whole team.{" "}
-            <Link href="/events" style={{ color: "var(--gold-bright)", fontWeight: 600 }}>See corporate packs →</Link>
-          </p>
+        </div>
+      </section>
+
+      {/* CORPORATE PACKS */}
+      <section className="section section-bone" id="corporate">
+        <div className="wrap">
+          <div className="sec-head center">
+            <span className="eyebrow">Corporate packs</span>
+            <h2>Golf for your whole team, all year.</h2>
+            <p>
+              Prepaid bay hours on one company account — for client entertaining, team practice, or a
+              standing Thursday game. Your people book any open bay and draw from the shared balance.
+            </p>
+          </div>
+          <div className="tiers">
+            {CORPORATE_PACKS.map((p) => (
+              <Link key={p.name} href="/events/inquiry" data-badge={p.badge}
+                    className={`tier tier-link${p.feat ? " feat" : ""}`}>
+                <span className="tag">{p.hours}</span>
+                <h3>{p.name}</h3>
+                <div className="price">{p.price}<span> · {p.rate}</span></div>
+                <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                <span className={`btn ${p.feat ? "btn-primary" : "btn-dark"}`}>Set up a company account →</span>
+              </Link>
+            ))}
+          </div>
+          <div className="corp-terms">
+            <div className="subhead" style={{ margin: "40px 0 16px" }}>How corporate accounts work</div>
+            <ul className="corp-list">
+              {CORPORATE_TERMS.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            <p style={{ textAlign: "center", marginTop: 20, color: "var(--ink-soft)", fontSize: 15 }}>
+              Using your hours faster than expected? Ask us about a monthly corporate membership.
+              Hosting an outing? <Link href="/events" style={{ color: "var(--gold)", fontWeight: 600 }}>See event packages →</Link>
+            </p>
+          </div>
         </div>
       </section>
 

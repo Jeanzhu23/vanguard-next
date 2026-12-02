@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EVENTS, EVENT_PACKAGES, CORPORATE_PACKS, CORPORATE_TERMS, EVENT_ADDONS, FOOD_TIERS, FOOD_RULES } from "@/lib/site";
+import { EVENTS, EVENT_PACKAGES, EVENT_ADDONS, FOOD_TIERS, FOOD_RULES } from "@/lib/site";
 import EventCalendar from "@/components/EventCalendar";
 
 export const metadata = {
@@ -180,38 +180,18 @@ export default function Events() {
         </div>
       </section>
 
-      {/* CORPORATE PACKS */}
-      <section className="section section-bone" id="corporate">
-        <div className="wrap">
-          <div className="sec-head center">
-            <span className="eyebrow">Corporate packs</span>
-            <h2>Golf for your whole team, all year.</h2>
-            <p>
-              Prepaid bay hours on one company account — for client entertaining, team practice, or a
-              standing Thursday game. Your people book any open bay and draw from the shared balance.
-            </p>
-          </div>
-          <div className="tiers">
-            {CORPORATE_PACKS.map((p) => (
-              <Link key={p.name} href="/events/inquiry" data-badge={p.badge}
-                    className={`tier tier-link${p.feat ? " feat" : ""}`}>
-                <span className="tag">{p.hours}</span>
-                <h3>{p.name}</h3>
-                <div className="price">{p.price}<span> · {p.rate}</span></div>
-                <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
-                <span className={`btn ${p.feat ? "btn-primary" : "btn-dark"}`}>Set up a company account →</span>
-              </Link>
-            ))}
-          </div>
-          <div className="corp-terms">
-            <div className="subhead" style={{ margin: "40px 0 16px" }}>How corporate accounts work</div>
-            <ul className="corp-list">
-              {CORPORATE_TERMS.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-            <p style={{ textAlign: "center", marginTop: 20, color: "var(--ink-soft)", fontSize: 15 }}>
-              Using your hours faster than expected? Ask us about a monthly corporate membership.
-            </p>
-          </div>
+      {/* CORPORATE POINTER */}
+      <section className="section section-bone">
+        <div className="wrap narrow" style={{ textAlign: "center" }}>
+          <span className="eyebrow">Corporate accounts</span>
+          <h2>Golf for your whole team, all year.</h2>
+          <p style={{ color: "var(--ink-soft)", fontSize: 18, marginTop: 14 }}>
+            Prepaid bay hours on one company account — for client entertaining, team practice, or a standing
+            Thursday game. Starter, Team, and Executive packs from $2,600.
+          </p>
+          <p style={{ marginTop: 24 }}>
+            <Link href="/membership" className="btn btn-dark">See corporate packs →</Link>
+          </p>
         </div>
       </section>
     </>
