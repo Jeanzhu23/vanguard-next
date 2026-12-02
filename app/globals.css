@@ -443,3 +443,12 @@ em{font-style:italic;color:var(--gold)}
   .cal-chip-text{display:none}
 }
 .ev-sessions{display:flex;flex-wrap:wrap;gap:4px 18px}
+.price-note{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft);margin:-2px 0 10px}
+.corp-list{list-style:none;padding:0;margin:0 auto;max-width:720px;display:grid;gap:10px}
+.corp-list li{position:relative;padding-left:22px;font-size:15px;color:var(--ink-soft);line-height:1.5}
+.corp-list li::before{content:"✓";color:var(--gold);position:absolute;left:0;top:0;font-weight:700}
+.food-tiers{margin-top:8px}
+.food-tiers .pack small{margin-top:8px;line-height:1.5}
+.food-rules{list-style:none;padding:0;margin:26px auto 0;max-width:760px;display:grid;gap:8px;text-align:center;
+  color:var(--bone-dim);font-size:14.5px}
+.food-rules li::before{content:"— ";color:var(--gold-bright)}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EVENTS } from "@/lib/site";
+import { EVENTS, EVENT_PACKAGES, CORPORATE_PACKS, CORPORATE_TERMS, EVENT_ADDONS, FOOD_TIERS, FOOD_RULES } from "@/lib/site";
 import EventCalendar from "@/components/EventCalendar";
 
 export const metadata = {
@@ -8,14 +8,6 @@ export const metadata = {
     "Host corporate outings, team building, birthdays, and private groups on TrackMan simulators in Dedham, MA. Outside catering welcome.",
 };
 
-const PKGS = [
-  { name: "Executive Networking", guests: "10–15 guests", price: "$750",
-    items: ["3–4 TrackMan bays", "2 hours of simulator access", "Putting competition setup", "Event staff support", "Basic scoring & leaderboard"] },
-  { name: "Team Building", guests: "20–30 guests", price: "$1,500", feat: true, badge: "Most popular",
-    items: ["5–6 TrackMan bays", "2.5 hours of event time", "Multiple competition stations", "Digital leaderboard", "Event host & scoring support", "Putting & chipping challenges"] },
-  { name: "Premium Facility Buyout", guests: "35–50 guests", price: "$3,000",
-    items: ["Full facility access", "All 10 TrackMan bays", "3 hours of event time", "Full tournament setup", "Live leaderboard management", "Dedicated event staff", "Presentation / awards area"] },
-];
 
 export default function Events() {
   const today = new Date().toISOString().slice(0, 10);
@@ -141,24 +133,83 @@ export default function Events() {
             <p>Each fully managed, from setup to final leaderboard. Starting prices — every event is tailored to your group.</p>
           </div>
           <div className="tiers">
-            {PKGS.map((p) => (
+            {EVENT_PACKAGES.map((p) => (
               <Link key={p.name} href="/events/inquiry" data-badge={p.badge}
                     className={`tier tier-link${p.feat ? " feat" : ""}`}>
                 <span className="tag">{p.guests}</span>
                 <h3>{p.name}</h3>
                 <div className="price">{p.price}<span> starting</span></div>
+                {p.priceNote && <div className="price-note">{p.priceNote}</div>}
                 <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
                 <span className={`btn ${p.feat ? "btn-primary" : "btn-dark"}`}>Request info →</span>
               </Link>
             ))}
           </div>
-          <div className="sec-head center" style={{ marginTop: 56, marginBottom: 0 }}>
+          {/* FOOD TIERS */}
+          <div className="sec-head center" style={{ marginTop: 56 }}>
+            <span className="eyebrow">Food &amp; drink</span>
+            <h2>Add food in one line.</h2>
             <p style={{ color: "var(--bone-dim)" }}>
-              Add-ons available: coach-led instruction, company branding, trophies &amp; prizes,
-              extra hours, and food &amp; beverage packages. Outside catering is always welcome.
+              Every package includes soft drinks, water, and coffee. For food, we&rsquo;ve partnered with
+              Pressed Caf&eacute; in Dedham — pick a tier and we&rsquo;ll order, pick up, and have it ready
+              when your group arrives. No kitchen to manage, no vendor to chase.
+            </p>
+          </div>
+          <div className="packs food-tiers">
+            {FOOD_TIERS.map((t) => (
+              <Link key={t.name} href="/events/inquiry" className={`pack pack-link${t.feat ? " best" : ""}`} data-badge="Most popular">
+                <h4>{t.name}</h4>
+                <div className="p">{t.price}<small style={{ display: "inline", marginLeft: 6 }}>{t.per}</small></div>
+                <small>{t.desc}</small>
+              </Link>
+            ))}
+          </div>
+          <ul className="food-rules">
+            {FOOD_RULES.map((r) => <li key={r}>{r}</li>)}
+          </ul>
+
+          <div className="sec-head center" style={{ marginTop: 48, marginBottom: 0 }}>
+            <p style={{ color: "var(--bone-dim)" }}>
+              Add-ons, priced separately: {EVENT_ADDONS.join(", ").replace(/, ([^,]*)$/, ", and $1")}.
+              A 50% deposit holds your date; the balance is due on the day.
             </p>
             <p style={{ marginTop: 22 }}>
               <Link href="/events/inquiry" className="btn btn-primary">Plan your event →</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CORPORATE PACKS */}
+      <section className="section section-bone" id="corporate">
+        <div className="wrap">
+          <div className="sec-head center">
+            <span className="eyebrow">Corporate packs</span>
+            <h2>Golf for your whole team, all year.</h2>
+            <p>
+              Prepaid bay hours on one company account — for client entertaining, team practice, or a
+              standing Thursday game. Your people book any open bay and draw from the shared balance.
+            </p>
+          </div>
+          <div className="tiers">
+            {CORPORATE_PACKS.map((p) => (
+              <Link key={p.name} href="/events/inquiry" data-badge={p.badge}
+                    className={`tier tier-link${p.feat ? " feat" : ""}`}>
+                <span className="tag">{p.hours}</span>
+                <h3>{p.name}</h3>
+                <div className="price">{p.price}<span> · {p.rate}</span></div>
+                <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                <span className={`btn ${p.feat ? "btn-primary" : "btn-dark"}`}>Set up a company account →</span>
+              </Link>
+            ))}
+          </div>
+          <div className="corp-terms">
+            <div className="subhead" style={{ margin: "40px 0 16px" }}>How corporate accounts work</div>
+            <ul className="corp-list">
+              {CORPORATE_TERMS.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            <p style={{ textAlign: "center", marginTop: 20, color: "var(--ink-soft)", fontSize: 15 }}>
+              Using your hours faster than expected? Ask us about a monthly corporate membership.
             </p>
           </div>
         </div>

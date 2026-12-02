@@ -32,7 +32,7 @@ export default function EventInquiry() {
             <div>
               <label htmlFor="event_type">Type of event</label>
               <select id="event_type" name="event_type">
-                <option>Corporate outing</option><option>Networking</option>
+                <option>Corporate outing</option><option>Corporate pack (prepaid bay hours)</option><option>Networking</option>
                 <option>Team building</option><option>Holiday party</option>
                 <option>Fundraiser</option><option>Family gathering</option>
                 <option>Birthday party</option><option>Client entertaining</option>
@@ -47,8 +47,12 @@ export default function EventInquiry() {
           </div>
           <div className="row">
             <div>
-              <label htmlFor="food">Interested in food?</label>
-              <select id="food" name="food"><option>Not sure yet</option><option>Yes</option><option>No</option></select>
+              <label htmlFor="food">Food package</label>
+              <select id="food" name="food">
+                <option>Not sure yet</option><option>Light — snacks &amp; platters</option>
+                <option>Classic — boxed lunches or burgers</option><option>Premium — full catered spread</option>
+                <option>We&rsquo;ll bring our own caterer</option><option>No food</option>
+              </select>
             </div>
             <div>
               <label htmlFor="drinks">Interested in drinks?</label>

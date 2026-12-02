@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TIERS, ANNUAL, PACKAGES, GIFT_CARDS } from "@/lib/site";
 
 export const metadata = {
@@ -69,6 +70,10 @@ export default function Membership() {
           </div>
           <p style={{ textAlign: "center", marginTop: 22 }}>
             <a href={GIFT_CARDS} target="_blank" rel="noopener" className="btn btn-ghost">Buy a gift card →</a>
+          </p>
+          <p style={{ textAlign: "center", marginTop: 18, color: "var(--bone-dim)", fontSize: 15 }}>
+            Buying for a company? Corporate packs put 50–200 pooled hours on one account for your whole team.{" "}
+            <Link href="/events" style={{ color: "var(--gold-bright)", fontWeight: 600 }}>See corporate packs →</Link>
           </p>
         </div>
       </section>
