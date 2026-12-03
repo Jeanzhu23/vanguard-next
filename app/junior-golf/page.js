@@ -19,8 +19,8 @@ export default function Junior() {
         <img className="bg" src="/img/hero-junior.jpg" alt="" />
         <div className="wrap">
           <span className="eyebrow">{juniorHero.eyebrow}</span>
-          <h1>{juniorHero.headline}</h1>
-          <p>{juniorHero.subhead}</p>
+          <h1 style={{ maxWidth: "15ch" }}>{juniorHero.headline}</h1>
+          <p style={{ maxWidth: "40ch" }}>{juniorHero.subhead}</p>
           <Link href={juniorHero.cta.href} className="btn btn-primary" style={{ marginTop: 26 }}>
             {juniorHero.cta.label}
           </Link>
