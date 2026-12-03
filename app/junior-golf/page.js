@@ -31,7 +31,7 @@ export default function Junior() {
         <div className="wrap">
           <div className="grid-2 feature" style={{ marginBottom: 64 }}>
             <div className="feature-img" style={{ aspectRatio: "3/4" }}>
-              <img src="/img/junior-coaching.jpg" alt="A junior golfer training with a Vanguard coach on TrackMan" />
+              <img src="/img/junior-coaching.jpg" alt="A junior golfer at full swing in a TrackMan bay at Vanguard" />
             </div>
             <div>
               <span className="tag">Year-round, indoors, in Dedham</span>

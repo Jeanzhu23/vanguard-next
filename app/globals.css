@@ -481,7 +481,7 @@ em{font-style:italic;color:var(--gold)}
 /* ── Junior: coaches + quick inquiry (dark section) ── */
 .jr-coaches{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
 .jr-coach{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;overflow:hidden}
-.jr-coach img{width:100%;aspect-ratio:3/3.2;object-fit:cover;object-position:top}
+.jr-coach img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center}
 .jr-coach h4{font-family:var(--font-display);font-size:21px;margin:16px 18px 6px;color:var(--bone)}
 .jr-coach p{margin:0 18px 18px;font-size:14px;line-height:1.55;color:var(--bone-dim)}
 .jr-inquiry{margin-top:72px;padding:40px clamp(18px,4vw,48px);background:rgba(255,255,255,.04);
