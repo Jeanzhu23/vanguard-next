@@ -70,7 +70,7 @@ export default function Lessons() {
                 })}
               </div>
               <p style={{ marginTop: 28, fontSize: 15, color: "var(--ink-soft)" }}>
-                <Link href="/events" style={{ color: "var(--gold)", fontWeight: 600 }}>See all upcoming events →</Link>
+                <Link href="/calendar" style={{ color: "var(--gold)", fontWeight: 600 }}>See the full calendar →</Link>
               </p>
             </div>
           </section>

@@ -42,6 +42,13 @@ export default function Membership() {
           <p style={{ textAlign: "center", marginTop: 18, color: "var(--ink-soft)", fontSize: 14 }}>
             Sibling add-ons available from $100/mo per child.
           </p>
+          <div className="tour-nudge">
+            <div>
+              <strong>Not ready to join online?</strong>
+              <span>Come see the bays, the short game green, and the gym — 20 minutes, no pressure.</span>
+            </div>
+            <Link href="/tour" className="btn btn-dark">Book a tour →</Link>
+          </div>
         </div>
       </section>
 
@@ -78,11 +85,12 @@ export default function Membership() {
       <section className="section section-bone" id="corporate">
         <div className="wrap">
           <div className="sec-head center">
-            <span className="eyebrow">Corporate packs</span>
-            <h2>Golf for your whole team, all year.</h2>
+            <span className="eyebrow">For companies</span>
+            <h2>Corporate Packs</h2>
             <p>
-              Prepaid bay hours on one company account — for client entertaining, team practice, or a
-              standing Thursday game. Your people book any open bay and draw from the shared balance.
+              Golf for your whole team, all year. Prepaid bay hours on one company account — for client
+              entertaining, team practice, or a standing Thursday game. Your people book any open bay and
+              draw from the shared balance.
             </p>
           </div>
           <div className="tiers">

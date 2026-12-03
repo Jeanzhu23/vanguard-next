@@ -1,18 +1,19 @@
 import Link from "next/link";
-import { EVENTS, EVENT_PACKAGES, EVENT_ADDONS, FOOD_TIERS, FOOD_RULES } from "@/lib/site";
-import EventCalendar from "@/components/EventCalendar";
+import { EVENT_PACKAGES, EVENT_ADDONS, FOOD_TIERS, FOOD_RULES, BOOKING_STEPS, EVENT_FORMATS } from "@/lib/site";
+import HolidayBanner from "@/components/HolidayBanner";
+import EventQuoteForm from "@/components/EventQuoteForm";
 
 export const metadata = {
   title: "Corporate Events & Private Parties",
   description:
-    "Host corporate outings, team building, birthdays, and private groups on TrackMan simulators in Dedham, MA. Outside catering welcome.",
+    "Host corporate outings, team building, holiday parties, and private groups on TrackMan simulators in Dedham, MA. Packages from $750, food handled, same-day quotes.",
 };
 
-
 export default function Events() {
-  const today = new Date().toISOString().slice(0, 10);
   return (
     <>
+      <HolidayBanner />
+
       <section className="page-hero">
         <img className="bg" src="/img/hero-events.jpg" alt="" />
         <div className="wrap">
@@ -23,108 +24,12 @@ export default function Events() {
             everyone — from first-timers to low handicaps. Play. Connect. Elevate.
           </p>
           <p style={{ marginTop: 24 }}>
-            <Link href="/events/inquiry" className="btn btn-primary">Plan an event →</Link>
+            <Link href="/events/inquiry" className="btn btn-primary">Request a quote →</Link>
           </p>
         </div>
       </section>
 
-      <section className="section section-bone">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">The experience</span>
-            <h2>Turn any group into golfers.</h2>
-            <p>
-              No experience needed. TrackMan makes the game approachable and genuinely fun for
-              everyone, so your whole team is engaged from the first swing.
-            </p>
-          </div>
-          <div className="grid-3">
-            <div className="card"><h3>Corporate outings</h3><p>Break the ice and build camaraderie over friendly competition.</p></div>
-            <div className="card"><h3>Client entertaining</h3><p>Impress clients in a premium, private setting.</p></div>
-            <div className="card"><h3>Holiday &amp; office parties</h3><p>A memorable seasonal celebration for the whole team.</p></div>
-            <div className="card"><h3>Birthdays &amp; private groups</h3><p>A night out that&rsquo;s a world away from the usual venue.</p></div>
-            <div className="card"><h3>Fundraisers</h3><p>A relaxed, social format that gets people talking — and giving.</p></div>
-            <div className="card"><h3>Group lessons &amp; clinics</h3><p>Add a coach and everyone leaves a better golfer.</p></div>
-          </div>
-        </div>
-      </section>
-
-      {/* CALENDAR */}
-      <section className="section section-cream">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">What&rsquo;s on</span>
-            <h2>Upcoming at Vanguard.</h2>
-            <p>Leagues, tournaments, clinics, and member socials — there&rsquo;s always something happening. Members get first access.</p>
-          </div>
-
-          {EVENTS.length > 0 && <EventCalendar events={EVENTS} />}
-
-          {EVENTS.length === 0 ? (
-            <p style={{ color: "var(--ink-soft)" }}>
-              No events on the calendar right now — check back soon, or{" "}
-              <Link href="/contact" style={{ color: "var(--gold)" }}>get in touch</Link> to plan your own.
-            </p>
-          ) : (
-            <div className="ev-grid">
-              {[...EVENTS].filter((e) => (e.endDate || e.date) >= today).sort((a, b) => a.date.localeCompare(b.date)).map((e) => {
-                const d = new Date(e.date + "T00:00:00");
-                const month = d.toLocaleString("en-US", { month: "short" });
-                const day = d.getDate();
-                const external = e.link && e.link.startsWith("http");
-                return (
-                  <article key={e.date + e.title} className="ev-card">
-                    <div className="ev-media">
-                      {e.image ? (
-                        <a href={e.image} target="_blank" rel="noopener" title="View full size">
-                          <img src={e.image} alt={e.title} loading="lazy" className={e.fit === "contain" ? "contain" : undefined} />
-                        </a>
-                      ) : (
-                        <div className="ev-media-fallback" />
-                      )}
-                      <span className="ev-tag">{e.tag}</span>
-                    </div>
-                    <div className="ev-body">
-                      <div className="ev-when">
-                        <div className="ev-date">
-                          <span className="ev-mon">{month}</span>
-                          <span className="ev-day">{day}</span>
-                        </div>
-                        <div className="ev-time">{e.time}</div>
-                      </div>
-                      <h3>{e.title}</h3>
-                      <p>{e.desc}</p>
-                      {e.sessions && !e.link ? (
-                        <div className="ev-sessions">
-                          {e.sessions.filter((s) => s.date >= today).map((s) => (
-                            <a key={s.date} href={s.link} className="ev-link" target="_blank" rel="noopener">
-                              {s.label} →
-                            </a>
-                          ))}
-                        </div>
-                      ) : e.link && (
-                        <Link href={e.link} className="ev-link"
-                          target={external ? "_blank" : undefined}
-                          rel={external ? "noopener" : undefined}>
-                          {e.linkLabel || "Register →"}
-                        </Link>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-
-          <p style={{ marginTop: 32, color: "var(--ink-soft)", fontSize: 15 }}>
-            Want to host your own?{" "}
-            <Link href="/events/inquiry" style={{ color: "var(--gold)", fontWeight: 600 }}>
-              Plan an event →
-            </Link>
-          </p>
-        </div>
-      </section>
-
+      {/* PACKAGES — directly under the hero */}
       <section className="section section-green">
         <div className="wrap">
           <div className="sec-head center">
@@ -140,11 +45,13 @@ export default function Events() {
                 <h3>{p.name}</h3>
                 <div className="price">{p.price}<span> starting</span></div>
                 {p.priceNote && <div className="price-note">{p.priceNote}</div>}
+                {p.perGuest && <div className="price-note">{p.perGuest}</div>}
                 <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
-                <span className={`btn ${p.feat ? "btn-primary" : "btn-dark"}`}>Request info →</span>
+                <span className={`btn ${p.feat ? "btn-primary" : "btn-dark"}`}>Request a quote →</span>
               </Link>
             ))}
           </div>
+
           {/* FOOD TIERS */}
           <div className="sec-head center" style={{ marginTop: 56 }}>
             <span className="eyebrow">Food &amp; drink</span>
@@ -171,27 +78,84 @@ export default function Events() {
           <div className="sec-head center" style={{ marginTop: 48, marginBottom: 0 }}>
             <p style={{ color: "var(--bone-dim)" }}>
               Add-ons, priced separately: {EVENT_ADDONS.join(", ").replace(/, ([^,]*)$/, ", and $1")}.
-              A 50% deposit holds your date; the balance is due on the day.
-            </p>
-            <p style={{ marginTop: 22 }}>
-              <Link href="/events/inquiry" className="btn btn-primary">Plan your event →</Link>
             </p>
           </div>
         </div>
       </section>
 
-      {/* CORPORATE POINTER */}
+      {/* HOW BOOKING WORKS + NO EXPERIENCE NEEDED */}
+      <section className="section section-bone">
+        <div className="wrap">
+          <div className="grid-2" style={{ gap: 48, alignItems: "start" }}>
+            <div>
+              <span className="eyebrow">How booking works</span>
+              <h2 style={{ marginTop: 10 }}>Three steps. No surprises.</h2>
+              <ol className="steps-list">
+                {BOOKING_STEPS.map(([t, d]) => (
+                  <li key={t}><strong>{t}</strong><span>{d}</span></li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <span className="eyebrow">No experience needed</span>
+              <h2 style={{ marginTop: 10 }}>Most of our corporate guests have never played.</h2>
+              <p style={{ color: "var(--ink-soft)", marginTop: 14 }}>
+                Our formats work for every level, and a coach is on hand to help anyone who wants it.
+                TrackMan does the rest — everyone sees their shot fly, and the leaderboard keeps it friendly.
+              </p>
+              <div className="formats">
+                {EVENT_FORMATS.map(([t, d]) => (
+                  <div key={t} className="format"><strong>{t}</strong><span>{d}</span></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* THE EXPERIENCE */}
+      <section className="section section-cream">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="eyebrow">Who we host</span>
+            <h2>Turn any group into golfers.</h2>
+          </div>
+          <div className="grid-3">
+            <div className="card"><h3>Corporate outings</h3><p>Break the ice and build camaraderie over friendly competition.</p></div>
+            <div className="card"><h3>Client entertaining</h3><p>Impress clients in a premium, private setting.</p></div>
+            <div className="card"><h3>Holiday &amp; office parties</h3><p>A memorable seasonal celebration for the whole team.</p></div>
+            <div className="card"><h3>Birthdays &amp; private groups</h3><p>A night out that&rsquo;s a world away from the usual venue.</p></div>
+            <div className="card"><h3>Fundraisers</h3><p>A relaxed, social format that gets people talking — and giving.</p></div>
+            <div className="card"><h3>Group lessons &amp; clinics</h3><p>Add a coach and everyone leaves a better golfer.</p></div>
+          </div>
+        </div>
+      </section>
+
+      {/* CORPORATE PACKS POINTER */}
       <section className="section section-bone">
         <div className="wrap narrow" style={{ textAlign: "center" }}>
-          <span className="eyebrow">Corporate accounts</span>
-          <h2>Golf for your whole team, all year.</h2>
+          <span className="eyebrow">For companies</span>
+          <h2>Corporate Packs</h2>
           <p style={{ color: "var(--ink-soft)", fontSize: 18, marginTop: 14 }}>
-            Prepaid bay hours on one company account — for client entertaining, team practice, or a standing
-            Thursday game. Starter, Team, and Executive packs from $2,600.
+            From $2,600. A pool of TrackMan bay hours for your team and your clients, valid for 12 months,
+            with no monthly fee. Choose 50, 100, or 200 hours.
           </p>
           <p style={{ marginTop: 24 }}>
-            <Link href="/membership" className="btn btn-dark">See corporate packs →</Link>
+            <Link href="/membership" className="btn btn-dark">See corporate packs →</Link>{" "}
+            <Link href="/tour" className="btn btn-ghost-dark">Arrange a tour →</Link>
           </p>
+        </div>
+      </section>
+
+      {/* QUOTE FORM */}
+      <section className="section section-green" id="quote">
+        <div className="wrap narrow">
+          <div className="sec-head center">
+            <span className="eyebrow">Request a quote</span>
+            <h2>Ready to plan your event?</h2>
+            <p>Send us your date and group size and we&rsquo;ll hold the date for 48 hours while you decide.</p>
+          </div>
+          <EventQuoteForm />
         </div>
       </section>
     </>

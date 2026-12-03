@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import JuniorPrograms from "@/components/JuniorPrograms";
-import { juniorHero } from "@/lib/site";
+import { juniorHero, COACHES, FORMS } from "@/lib/site";
 
 export const metadata = {
   title: "Junior Golf — Beginner, Intermediate & Elite Programs",
@@ -55,6 +55,52 @@ export default function Junior() {
               because we&rsquo;re open 24/7 year-round, development never takes a winter off. Not sure
               where your child fits? Request an evaluation and we&rsquo;ll place them.
             </p>
+          </div>
+
+          {/* COACHES */}
+          <div className="sec-head center" style={{ marginTop: 72 }}>
+            <span className="eyebrow">Your child&rsquo;s coaches</span>
+            <h2>Taught by the best in the state.</h2>
+          </div>
+          <div className="jr-coaches">
+            {COACHES.filter((c) => c.role === "Golf Coach").map((c) => (
+              <div key={c.name} className="jr-coach">
+                <img src={c.image} alt={c.name} loading="lazy" />
+                <h4>{c.name}</h4>
+                <p>{c.bio}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* QUICK INQUIRY */}
+          <div className="jr-inquiry" id="inquire">
+            <div className="sec-head center" style={{ marginBottom: 24 }}>
+              <span className="eyebrow">Quick inquiry</span>
+              <h2>Tell us about your junior.</h2>
+              <p>Four fields. A coach calls you back to talk through the right program and set up an evaluation.</p>
+            </div>
+            <form className="form" action={FORMS.junior} method="POST" style={{ margin: "0 auto" }}>
+              <div className="row">
+                <div><label htmlFor="jq-name">Parent / guardian name</label><input id="jq-name" type="text" name="parent_name" required /></div>
+                <div><label htmlFor="jq-phone">Phone</label><input id="jq-phone" type="tel" name="phone" required /></div>
+              </div>
+              <div className="row">
+                <div><label htmlFor="jq-age">Child&rsquo;s age</label><input id="jq-age" type="number" name="child_age" min="4" max="19" required /></div>
+                <div>
+                  <label htmlFor="jq-exp">Experience level</label>
+                  <select id="jq-exp" name="experience">
+                    <option>Brand new to golf</option><option>Has played a little</option>
+                    <option>Plays regularly / school team</option><option>Competes in tournaments</option>
+                  </select>
+                </div>
+              </div>
+              <input type="hidden" name="_subject" value="New JUNIOR quick inquiry — Vanguard Golf Club" />
+              <input type="text" name="_gotcha" className="hp" tabIndex={-1} autoComplete="off" />
+              <button type="submit" className="btn btn-primary">Have a coach call me</button>
+              <p style={{ fontSize: 13, color: "var(--bone-dim)", margin: 0 }}>
+                Prefer the full form? <Link href="/junior-golf/evaluation" style={{ color: "var(--gold-bright)" }}>Request an evaluation →</Link>
+              </p>
+            </form>
           </div>
         </div>
       </section>
