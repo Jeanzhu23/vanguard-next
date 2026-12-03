@@ -285,9 +285,14 @@ export default function JuniorPrograms() {
             </div>
           ))}
         </div>
-        <Link href={juniorMembership.cta.href} className="btn btn-primary">
+        {juniorMembership.price && (
+          <div className="jr-mem-price">{juniorMembership.price}<span> · cancel anytime</span></div>
+        )}
+        <a href={juniorMembership.cta.href} className="btn btn-primary"
+           target={juniorMembership.cta.external ? "_blank" : undefined}
+           rel={juniorMembership.cta.external ? "noopener" : undefined}>
           {juniorMembership.cta.label}
-        </Link>
+        </a>
       </div>
 
       {/* ── How to get started ── */}

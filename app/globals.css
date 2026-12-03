@@ -487,3 +487,13 @@ em{font-style:italic;color:var(--gold)}
 .jr-inquiry{margin-top:72px;padding:40px clamp(18px,4vw,48px);background:rgba(255,255,255,.04);
   border:1px solid rgba(255,255,255,.1);border-radius:16px}
 @media(max-width:860px){.jr-coaches{grid-template-columns:1fr}}
+.jr-mem-price{font-family:var(--font-display);font-size:30px;color:var(--gold-bright);margin:6px 0 18px}
+.jr-mem-price span{font-family:var(--font-body);font-size:14px;color:var(--bone-dim)}
+.jr-coach-role{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 18px 8px}
+.jr-gym{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:72px}
+@media(max-width:900px){.jr-gym{grid-template-columns:1fr}}
+.jr-james{display:flex;gap:18px;align-items:flex-start;margin:18px 0 16px;padding:16px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);border-radius:12px}
+.jr-james img{width:110px;height:130px;object-fit:cover;object-position:top;border-radius:8px;flex:none}
+.jr-james h4{font-family:var(--font-display);font-size:20px;margin:0 0 4px;color:var(--bone)}
+.jr-james p{margin:0;font-size:14px;line-height:1.55;color:var(--bone-dim)}

@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import JuniorPrograms from "@/components/JuniorPrograms";
-import { juniorHero, COACHES, FORMS } from "@/lib/site";
+import { juniorHero, COACHES, FORMS, FITNESS } from "@/lib/site";
 
 export const metadata = {
   title: "Junior Golf — Beginner, Intermediate & Elite Programs",
@@ -67,9 +67,50 @@ export default function Junior() {
               <div key={c.name} className="jr-coach">
                 <img src={c.image} alt={c.name} loading="lazy" />
                 <h4>{c.name}</h4>
+                <div className="jr-coach-role">{c.role}</div>
                 <p>{c.bio}</p>
               </div>
             ))}
+          </div>
+
+          {/* JUNIOR GYM */}
+          <div className="jr-gym">
+            <div>
+              <span className="eyebrow">Junior strength &amp; movement</span>
+              <h2 style={{ marginTop: 10 }}>Gym sessions with James.</h2>
+              {COACHES.filter((c) => c.role !== "Golf Coach").map((c) => (
+                <div key={c.name} className="jr-james">
+                  <img src={c.image} alt={c.name} loading="lazy" />
+                  <div>
+                    <h4>{c.name}</h4>
+                    <div className="jr-coach-role" style={{ margin: "0 0 6px" }}>{c.role}</div>
+                    <p>{c.bio}</p>
+                  </div>
+                </div>
+              ))}
+              <p style={{ color: "var(--bone-dim)" }}>
+                Speed, mobility, and a body that can hold the swing. High school groups are capped at five
+                athletes and run 60 minutes. Junior Movers is play-based athletic development for ages 8–12,
+                no assessment required.
+              </p>
+              <p style={{ color: "var(--bone-dim)" }}>
+                Junior Movers: {FITNESS.pricing.juniorMovers.prices.join(" · ")}. High school training from $180/month.
+              </p>
+              <p style={{ marginTop: 18 }}>
+                <a href={FITNESS.bookUrl} target="_blank" rel="noopener" className="btn btn-primary">Book a gym session →</a>{" "}
+                <Link href="/fitness" className="btn btn-ghost">About the program →</Link>
+              </p>
+            </div>
+            <div className="lb" style={{ background: "var(--green-800)", borderColor: "rgba(246,242,234,.12)" }}>
+              {FITNESS.schedule.rows.map((r, i) => (
+                <div key={i} className="lb-row"
+                     style={{ gridTemplateColumns: "110px 80px 1fr", background: "transparent", borderColor: "rgba(246,242,234,.1)" }}>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: 18, color: "var(--bone)" }}>{r.day}</span>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--gold-bright)" }}>{r.time}</span>
+                  <span style={{ fontSize: 14.5, color: "var(--bone-dim)" }}>{r.group}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* QUICK INQUIRY */}
