@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CLUB, INSTAGRAM, APP_IOS, APP_ANDROID } from "@/lib/site";
+import { CLUB, INSTAGRAM, FACEBOOK, APP_IOS, APP_ANDROID } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -36,6 +36,7 @@ export default function Footer() {
             <h4>Connect</h4>
             <ul>
               <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
               <li><a href={APP_IOS} target="_blank" rel="noopener">Member app — iOS</a></li>
               <li><a href={APP_ANDROID} target="_blank" rel="noopener">Member app — Android</a></li>
               <li><Link href="/contact">{CLUB.email}</Link></li>
