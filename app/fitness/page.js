@@ -42,7 +42,7 @@ export default function Fitness() {
     <>
       {/* HERO */}
       <section className="page-hero">
-        <img className="bg" src="/img/strength-feature.jpg" alt="" />
+        <img className="bg" src="/img/hero-fitness.jpg" alt="" />
         <div className="wrap">
           <span className="eyebrow">{F.hero.eyebrow}</span>
           <h1>{F.hero.title}</h1>

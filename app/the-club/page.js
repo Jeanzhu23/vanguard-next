@@ -34,7 +34,7 @@ export default function TheClub() {
           </div>
           <div className="grid-2 feature">
             <div className="feature-img">
-              <img src="/img/shortgame-hero.jpg" alt="Championship indoor putting green" />
+              <img src="/img/shortgame-feature.jpg" alt="Indoor short game area with contoured putting green and bunker" />
             </div>
             <div>
               <h3>A complete short-game home — not a screen and a mat.</h3>
@@ -47,10 +47,14 @@ export default function TheClub() {
             </div>
           </div>
           <div className="gallery" style={{ marginTop: 26 }}>
-            <img src="/img/gallery-1.jpg" alt="TrackMan bays with putting green" />
-            <img src="/img/gallery-2.jpg" alt="Indoor putting green" />
-            <img src="/img/gallery-3.jpg" alt="Vanguard facility" />
-            <img src="/img/gallery-4.jpg" alt="Putting studio" />
+            <img src="/img/gallery-1.jpg" alt="PuttView putting green and TrackMan bays from above" />
+            <img src="/img/gallery-2.jpg" alt="Chipping practice on the short game green" />
+            <img src="/img/gallery-3.jpg" alt="Putting on the PuttView green" />
+            <img src="/img/gallery-4.jpg" alt="League night on the short game green" />
+            <img src="/img/gallery-5.jpg" alt="The Putting Lab" />
+            <img src="/img/gallery-6.jpg" alt="Practice balls on the short game green" />
+            <img src="/img/gallery-7.jpg" alt="Coach and student reviewing swing video" />
+            <img src="/img/gallery-8.jpg" alt="The indoor short game area" />
           </div>
         </div>
       </section>
@@ -59,7 +63,7 @@ export default function TheClub() {
       <section className="section section-dark">
         <div className="wrap grid-2 feature rev">
           <div className="feature-img" style={{ aspectRatio: "3/4" }}>
-            <img src="/img/tech-photo.jpg" alt="TrackMan simulator bay" />
+            <img src="/img/tech-photo.jpg" alt="A junior golfer on TrackMan with a coach watching" />
           </div>
           <div>
             <span className="eyebrow">Technology — TrackMan</span>
@@ -85,7 +89,7 @@ export default function TheClub() {
       <section className="section section-bone">
         <div className="wrap grid-2 feature">
           <div className="feature-img">
-            <img src="/img/strength-feature.jpg" alt="Golf-specific performance gym" />
+            <img src="/img/strength-feature.jpg" alt="Coach James Ashcroft guiding an athlete in the performance gym" />
           </div>
           <div>
             <span className="eyebrow">Strength &amp; Fitness · Tour Physio &amp; Performance</span>

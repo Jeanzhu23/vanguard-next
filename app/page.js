@@ -59,7 +59,7 @@ export default function Home() {
         <div className="wrap">
           <div className="grid-2 feature">
             <div className="feature-img">
-              <img src="/img/shortgame-hero.jpg" alt="Vanguard indoor championship putting green" />
+              <img src="/img/shortgame-feature.jpg" alt="Vanguard indoor short game area with contoured putting green and bunker" />
             </div>
             <div>
               <span className="tag">The crown jewel</span>
@@ -92,7 +92,7 @@ export default function Home() {
             <p>A year-round indoor golf home in Greater Boston — see the bays, the short game, and the space in a minute.</p>
           </div>
           <div className="videobox">
-            <video controls playsInline preload="metadata" poster="/img/facility-wide-02.jpg">
+            <video controls playsInline preload="metadata" poster="/img/hero-home.jpg">
               <source src="/video/vanguard-intro.mp4" type="video/mp4" />
             </video>
           </div>
