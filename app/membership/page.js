@@ -25,7 +25,7 @@ export default function Membership() {
   return (
     <>
       <section className="page-hero">
-        <img className="bg" src="/img/putting-green-01.jpg" alt="" />
+        <img className="bg" src="/img/hero-membership-green.jpg" alt="" />
         <div className="wrap">
           <span className="eyebrow">Membership</span>
           <h1>Make Vanguard your home course.</h1>
