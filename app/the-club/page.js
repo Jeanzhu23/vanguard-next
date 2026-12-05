@@ -34,7 +34,7 @@ export default function TheClub() {
           </div>
           <div className="grid-2 feature">
             <div className="feature-img">
-              <img src="/img/shortgame-feature.jpg" alt="Indoor short game area with contoured putting green and bunker" />
+              <img src="/img/shortgame-green.jpg" alt="Indoor short game area with contoured putting green and bunker" />
             </div>
             <div>
               <h3>A complete short-game home — not a screen and a mat.</h3>
