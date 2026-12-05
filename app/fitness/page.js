@@ -61,8 +61,8 @@ export default function Fitness() {
       {/* ANNOUNCEMENT */}
       <section className="section section-green">
         <div className="wrap grid-2 feature">
-          <div className="feature-img" style={{ aspectRatio: "4/5", maxWidth: 460, margin: "0 auto" }}>
-            <img src="/img/strength-feature.jpg" alt="Athlete training in the Vanguard performance gym" />
+          <div className="feature-img" style={{ aspectRatio: "7/10", maxWidth: 460, margin: "0 auto" }}>
+            <img src="/img/strength-full.jpg" alt="Athlete training in the Vanguard performance gym" />
           </div>
           <div>
             <span className="tag">{F.announcement.tag}</span>

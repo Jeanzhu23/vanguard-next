@@ -88,8 +88,8 @@ export default function TheClub() {
       {/* STRENGTH + MENTAL */}
       <section className="section section-bone">
         <div className="wrap grid-2 feature">
-          <div className="feature-img">
-            <img src="/img/strength-feature.jpg" alt="Coach James Ashcroft guiding an athlete in the performance gym" />
+          <div className="feature-img" style={{ aspectRatio: "7/10", maxWidth: 460, margin: "0 auto" }}>
+            <img src="/img/strength-full.jpg" alt="Coach James Ashcroft guiding an athlete in the performance gym" />
           </div>
           <div>
             <span className="eyebrow">Strength &amp; Fitness · Tour Physio &amp; Performance</span>
