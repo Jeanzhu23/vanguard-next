@@ -10,7 +10,7 @@ export default function Calendar() {
   return (
     <>
       <section className="page-hero">
-        <img className="bg" src="/img/hero-club.jpg" alt="" />
+        <img className="bg" src="/img/hero-events.jpg" alt="" />
         <div className="wrap">
           <span className="eyebrow">What&rsquo;s on</span>
           <h1>Upcoming at Vanguard.</h1>
