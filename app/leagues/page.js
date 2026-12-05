@@ -21,7 +21,7 @@ export default function Leagues() {
       <section className="section section-green">
         <div className="wrap grid-2 feature">
           <div className="feature-img" style={{ aspectRatio: "4/5", maxWidth: 460, margin: "0 auto" }}>
-            <img src="/img/events/womens-league-photo.jpg" alt="Women's league night in a Vanguard TrackMan bay" />
+            <img src="/img/events/womens-league-swing.jpg" alt="Women's league night in a Vanguard TrackMan bay" />
           </div>
           <div>
             <span className="tag">Now enrolling · Starts Monday, Oct 26</span>
