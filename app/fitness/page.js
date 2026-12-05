@@ -62,7 +62,7 @@ export default function Fitness() {
       <section className="section section-green">
         <div className="wrap grid-2 feature">
           <div className="feature-img" style={{ aspectRatio: "4/5", maxWidth: 460, margin: "0 auto" }}>
-            <img src="/img/strength-feature.jpg" alt="Golf performance training at Vanguard" />
+            <img src="/img/strength-feature.jpg" alt="Athlete training in the Vanguard performance gym" />
           </div>
           <div>
             <span className="tag">{F.announcement.tag}</span>
@@ -167,6 +167,17 @@ export default function Fitness() {
       </section>
 
       {/* SCHEDULE */}
+      {/* GYM PHOTOS */}
+      <section className="section section-green" style={{ paddingBlock: 0 }}>
+        <div className="wrap">
+          <div className="gym-strip">
+            <img src="/img/gym-1.jpg" alt="Coach James Ashcroft correcting an athlete's form" />
+            <img src="/img/gym-2.jpg" alt="Cable rotation work in the performance gym" />
+            <img src="/img/gym-3.jpg" alt="Trap bar deadlift" />
+          </div>
+        </div>
+      </section>
+
       <section className="section section-dark">
         <div className="wrap grid-2" style={{ alignItems: "start" }}>
           <div className="sec-head" style={{ marginBottom: 0 }}>
