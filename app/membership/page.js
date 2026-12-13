@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TIERS, ANNUAL, PACKAGES, GIFT_CARDS, CORPORATE_PACKS, CORPORATE_TERMS } from "@/lib/site";
+import { TIERS, ANNUAL, PACKAGES, DAY_PASS, GIFT_CARDS, CORPORATE_PACKS, CORPORATE_TERMS } from "@/lib/site";
 
 export const metadata = {
   title: "Membership & Simulator Packages",
@@ -42,6 +42,27 @@ export default function Membership() {
           <p style={{ textAlign: "center", marginTop: 18, color: "var(--ink-soft)", fontSize: 14 }}>
             Sibling add-ons available from $100/mo per child.
           </p>
+          {/* ONE-DAY PASS */}
+          <a href={DAY_PASS.url} target="_blank" rel="noopener" className="daypass">
+            <div className="daypass-main">
+              <span className="eyebrow">Not ready to join? Try us for a day</span>
+              <h3>The Vanguard {DAY_PASS.name}</h3>
+              <p className="daypass-lead">{DAY_PASS.headline}</p>
+              <ul>
+                {DAY_PASS.items.map((i) => (
+                  <li key={i.title}>
+                    <strong>{i.time} · {i.title}</strong>
+                    <span>{i.copy}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="daypass-buy">
+              <div className="price">{DAY_PASS.price}<span>{DAY_PASS.per}</span></div>
+              <span className="btn btn-primary">Get your pass →</span>
+              <small>{DAY_PASS.credit}</small>
+            </div>
+          </a>
           <div className="tour-nudge">
             <div>
               <strong>Not ready to join online?</strong>
@@ -130,6 +151,7 @@ export default function Membership() {
             <details><summary>Early cancellation of an annual membership</summary><p>To cancel before the 12 months are complete, you may buy out the remainder of your term by paying 50% of the remaining balance (e.g. $349/mo × 4 months remaining ÷ 2). Once paid, your commitment is fulfilled and your membership is canceled.</p></details>
             <details><summary>Exceptions</summary><p>Exceptions may be considered for a medical injury or condition preventing golf, military deployment or active-duty orders, relocation out of state, or pregnancy and postpartum recovery. Documentation may be required.</p></details>
             <details><summary>Month-to-month memberships</summary><p>Monthly memberships renew automatically and may be canceled at any time — email info@vanguardgolfclub.com before your next billing date to avoid the following charge.</p></details>
+            <details><summary>One-Day Pass</summary><p>The One-Day Pass is valid for one person on one day and includes one hour each of simulator, putting, and chipping time. Join within 7 days of your visit and the price of your pass is credited toward your membership.</p></details>
             <details><summary>Simulator packages</summary><p>Prepaid Par, Birdie, and Eagle packages are non-refundable and valid for one year from the date of purchase.</p></details>
           </div>
         </div>

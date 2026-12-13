@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GIFT_CARDS } from "@/lib/site";
+import { GIFT_CARDS, DAY_PASS } from "@/lib/site";
 
 const EXPLORE = [
   { href: "/the-club", title: "The Club", copy: "Ten TrackMan bays, the region's best indoor short game, and a performance gym." },
@@ -125,6 +125,7 @@ export default function Home() {
           <p>Start with a tour, or give the game as a gift — Vanguard gift cards and simulator packages make it easy to share.</p>
           <div className="btns">
             <Link href="/tour" className="btn btn-primary">Book a tour →</Link>
+            <a href={DAY_PASS.url} target="_blank" rel="noopener" className="btn btn-ghost">{DAY_PASS.name} · {DAY_PASS.price} →</a>
             <a href={GIFT_CARDS} target="_blank" rel="noopener" className="btn btn-ghost">Buy a gift card →</a>
           </div>
         </div>
