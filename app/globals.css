@@ -454,6 +454,33 @@ em{font-style:italic;color:var(--gold)}
   color:var(--bone-dim);font-size:14.5px}
 .food-rules li::before{content:"— ";color:var(--gold-bright)}
 
+/* ── Gift cards: site-wide bar + home section ── */
+.gift-banner{background:var(--green-950);color:var(--bone);border-bottom:1px solid rgba(198,151,73,.35)}
+.gift-banner .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;padding-block:10px;font-size:15px}
+.gift-banner strong{color:var(--gold-bright)}
+.gift-pill{display:inline-block;background:var(--gold);color:var(--green-950);font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.gift-fine{font-size:14px;color:var(--bone-dim);margin-top:12px!important}
+.gift-card{position:relative}
+.gift-card-badge{position:absolute;top:-14px;right:22px;background:var(--green-950);color:var(--gold-bright);font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid rgba(198,151,73,.5)}
+.gift-banner .gift-cta{font-weight:700;color:var(--gold-bright);white-space:nowrap}
+.gift-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.gift-copy h2{margin-top:10px;font-size:clamp(32px,4.4vw,52px);line-height:1.05;max-width:16ch}
+.gift-copy p{color:var(--bone-dim);margin:16px 0 18px;max-width:46ch}
+.gift-ideas{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px;color:var(--bone)}
+.gift-ideas li{padding-left:18px;position:relative}
+.gift-ideas li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.gift-ideas strong{color:var(--gold-bright)}
+.gift-card{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.586;max-width:460px;width:100%;margin:0 auto;padding:28px 30px;
+  border-radius:16px;color:var(--green-950);text-decoration:none;
+  background:linear-gradient(135deg,#d9b36a 0%,var(--gold) 45%,#a67a2e 100%);
+  box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s}
+.gift-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.gift-card-brand{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.gift-card-title{font-family:var(--font-display);font-size:clamp(36px,4vw,52px);line-height:1}
+.gift-card-sub{font-size:13px;opacity:.8}
+.gift-card-amt{font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;align-self:flex-end}
+@media(max-width:860px){.gift-grid{grid-template-columns:1fr;gap:36px}}
+
 /* ── Events page: holiday banner, booking steps, formats ── */
 .holiday-banner{background:var(--gold);color:var(--green-950)}
 .holiday-banner .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;padding-block:10px;font-size:15px}

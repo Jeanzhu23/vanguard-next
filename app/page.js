@@ -30,6 +30,7 @@ export default function Home() {
           <div className="hero-actions">
             <Link href="/tour" className="btn btn-primary">Book a tour →</Link>
             <Link href="/membership" className="btn btn-ghost">Explore membership</Link>
+            <a href={GIFT_CARDS} target="_blank" rel="noopener" className="btn btn-ghost">Buy a gift card →</a>
           </div>
           <p className="note">
             New to Vanguard? Start with a tour — meet a coach, hit on TrackMan, and see the bays.
@@ -114,6 +115,35 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* GIFT CARDS */}
+      <section className="section section-green" id="gift-cards">
+        <div className="wrap gift-grid">
+          <div className="gift-copy">
+            <span className="eyebrow" style={{ color: "var(--gold-bright)" }}>Holiday gift cards</span>
+            <h2>The easiest gift for the golfer on your list.</h2>
+            <p>
+              Still shopping? A Vanguard e-gift card is done in two minutes and lands in their inbox
+              instantly — good for simulator time, lessons, clinics, leagues, and memberships.
+              Any amount, no shipping, no expiry.
+            </p>
+            <ul className="gift-ideas">
+              <li><strong>$60</strong> — an hour on TrackMan</li>
+              <li><strong>$99</strong> — a One-Day Pass: sim time plus chipping and putting</li>
+              <li><strong>$300</strong> — a 5-hour simulator pack</li>
+            </ul>
+            <a href={GIFT_CARDS} target="_blank" rel="noopener" className="btn btn-primary">Buy a gift card →</a>
+            <p className="gift-fine">Delivered instantly — even on Christmas morning.</p>
+          </div>
+          <a href={GIFT_CARDS} target="_blank" rel="noopener" className="gift-card" aria-label="Buy a Vanguard gift card">
+            <span className="gift-card-badge">Holiday favorite</span>
+            <span className="gift-card-brand">Vanguard Golf Club</span>
+            <span className="gift-card-title">Gift Card</span>
+            <span className="gift-card-sub">Indoor golf · Dedham, MA · Open 24/7</span>
+            <span className="gift-card-amt">Any amount</span>
+          </a>
         </div>
       </section>
 
