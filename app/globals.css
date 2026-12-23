@@ -462,12 +462,13 @@ em{font-style:italic;color:var(--gold)}
 .gift-pill{display:inline-block;background:var(--gold);color:var(--green-950);font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
 .gift-fine{font-size:14px;color:var(--bone-dim);margin-top:12px!important}
 .gift-card{position:relative}
-.gift-card-badge{position:absolute;top:18px;right:22px;background:var(--green-950);color:var(--gold-bright);font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid rgba(198,151,73,.5)}
+.gift-card-badge{position:absolute;top:-14px;left:22px;background:var(--green-950);color:var(--gold-bright);font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid rgba(198,151,73,.5)}
 .gift-pill svg,.gift-card-badge svg,.gift-eyebrow svg{vertical-align:-2px;margin-right:4px}
-.gift-card-logo{position:absolute;right:30px;top:50%;transform:translateY(-50%);height:46%;width:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.gift-card-knight{position:absolute;right:14px;bottom:-4px;height:86%;z-index:2;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
 .gift-card>span{position:relative;z-index:1}
 .gift-card>.gift-card-badge{position:absolute;z-index:2}
 .gift-card-amt{align-self:flex-start}
+.gift-card-amt{z-index:0}
 .gift-banner .gift-cta{font-weight:700;color:var(--gold-bright);white-space:nowrap}
 .gift-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
 .gift-copy h2{margin-top:10px;font-size:clamp(32px,4.4vw,52px);line-height:1.05;max-width:16ch}

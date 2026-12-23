@@ -140,7 +140,7 @@ export default function Home() {
           </div>
           <a href={GIFT_CARDS} target="_blank" rel="noopener" className="gift-card" aria-label="Buy a Vanguard gift card">
             <span className="gift-card-badge"><GiftIcon size={12} /> Holiday favorite</span>
-            <img className="gift-card-logo" src="/img/logo-mark.png" alt="" />
+            <img className="gift-card-knight" src="/img/logo-knight.png" alt="" />
             <span className="gift-card-brand">Vanguard Golf Club</span>
             <span className="gift-card-title">Gift Card</span>
             <span className="gift-card-sub">Indoor golf · Dedham, MA · Open 24/7</span>
