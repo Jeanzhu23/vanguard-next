@@ -12,7 +12,7 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap">
         <Link href="/" className="brand" aria-label="Vanguard Golf Club home">
-          <img src="/img/logo.png" alt="Vanguard Golf Club" />
+          <img src="/img/logo-wide.png" alt="Vanguard Golf Club" />
         </Link>
 
         <nav className="nav-links">
