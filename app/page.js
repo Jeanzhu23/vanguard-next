@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GiftIcon from "@/components/GiftIcon";
 import { GIFT_CARDS, DAY_PASS } from "@/lib/site";
 
 const EXPLORE = [
@@ -122,7 +123,7 @@ export default function Home() {
       <section className="section section-green" id="gift-cards">
         <div className="wrap gift-grid">
           <div className="gift-copy">
-            <span className="eyebrow" style={{ color: "var(--gold-bright)" }}>Holiday gift cards</span>
+            <span className="eyebrow gift-eyebrow" style={{ color: "var(--gold-bright)" }}><GiftIcon size={16} /> Holiday gift cards</span>
             <h2>The easiest gift for the golfer on your list.</h2>
             <p>
               Still shopping? A Vanguard e-gift card is done in two minutes and lands in their inbox
@@ -138,7 +139,8 @@ export default function Home() {
             <p className="gift-fine">Delivered instantly — even on Christmas morning.</p>
           </div>
           <a href={GIFT_CARDS} target="_blank" rel="noopener" className="gift-card" aria-label="Buy a Vanguard gift card">
-            <span className="gift-card-badge">Holiday favorite</span>
+            <span className="gift-card-badge"><GiftIcon size={12} /> Holiday favorite</span>
+            <img className="gift-card-logo" src="/img/logo-mark.png" alt="" />
             <span className="gift-card-brand">Vanguard Golf Club</span>
             <span className="gift-card-title">Gift Card</span>
             <span className="gift-card-sub">Indoor golf · Dedham, MA · Open 24/7</span>
