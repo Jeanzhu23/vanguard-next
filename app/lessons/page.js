@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WHOOSH, COACHES, EVENTS, LESSON_PACKS } from "@/lib/site";
+import { WHOOSH, COACHES, EVENTS, LESSON_PACKS, JUNIOR_GYM_PACKS } from "@/lib/site";
 
 export const metadata = {
   title: "Lessons & Coaching",
@@ -111,6 +111,22 @@ export default function Lessons() {
                 <div className="p">{k.price || k.count}</div>
                 <small>{k.note}</small>
                 <span className={`btn ${k.best ? "btn-primary" : "btn-ghost"}`} style={{ marginTop: 16 }}>Purchase →</span>
+              </a>
+            ))}
+          </div>
+
+          <div className="sec-head center" style={{ marginTop: 56, marginBottom: 0 }}>
+            <span className="eyebrow">Junior gym packages</span>
+            <p>Pair lessons with strength and movement training. Prepaid gym sessions for juniors with James Ashcroft, DPT.</p>
+          </div>
+          <div className="packs packs-2">
+            {JUNIOR_GYM_PACKS.map((k) => (
+              <a key={k.label} href={k.url} target="_blank" rel="noopener" className="pack pack-link">
+                <small style={{ color: "var(--gold-bright)", marginBottom: 6 }}>Coach James Ashcroft</small>
+                <h4>Junior Gym Package</h4>
+                <div className="p">{k.label}</div>
+                <small>{k.note}</small>
+                <span className="btn btn-ghost" style={{ marginTop: 16 }}>Purchase →</span>
               </a>
             ))}
           </div>
