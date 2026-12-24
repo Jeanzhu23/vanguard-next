@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WHOOSH, COACHES, EVENTS } from "@/lib/site";
+import { WHOOSH, COACHES, EVENTS, LESSON_PACKS } from "@/lib/site";
 
 export const metadata = {
   title: "Lessons & Coaching",
@@ -89,6 +89,29 @@ export default function Lessons() {
                 <p>{c.bio}</p>
                 <a href={WHOOSH.lessons} target="_blank" rel="noopener" className="btn btn-dark">{c.cta}</a>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LESSON PACKS */}
+      <section className="section section-green">
+        <div className="wrap">
+          <div className="sec-head center">
+            <span className="eyebrow">Lesson packs</span>
+            <h2>Commit to getting better.</h2>
+            <p>A series of lessons with the same coach is the fastest way to make a change stick. Buy a pack, then book each lesson at a time that suits you.</p>
+          </div>
+          <div className="packs packs-4">
+            {LESSON_PACKS.map((k) => (
+              <a key={k.name + k.coach} href={k.url} target="_blank" rel="noopener"
+                 data-badge={k.badge} className={`pack pack-link${k.best ? " best" : ""}`}>
+                <small style={{ color: "var(--gold-bright)", marginBottom: 6 }}>{k.coach}</small>
+                <h4>{k.name}</h4>
+                <div className="p">{k.price || k.count}</div>
+                <small>{k.note}</small>
+                <span className={`btn ${k.best ? "btn-primary" : "btn-ghost"}`} style={{ marginTop: 16 }}>Purchase →</span>
+              </a>
             ))}
           </div>
         </div>

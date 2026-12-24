@@ -198,7 +198,10 @@ em{font-style:italic;color:var(--gold)}
 .pack .p{font-family:var(--font-display);font-size:32px;color:var(--gold-bright);margin:6px 0}
 .pack small{color:var(--bone-dim);font-size:13px;display:block}
 .pack .btn{width:100%;justify-content:center}
+.packs-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1040px){.packs-4{grid-template-columns:repeat(2,1fr);row-gap:26px}}
 @media(max-width:720px){.packs{grid-template-columns:1fr}}
+@media(max-width:720px){.packs-4{grid-template-columns:1fr}}
 
 /* coaches */
 .coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}

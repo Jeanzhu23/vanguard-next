@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import JuniorPrograms from "@/components/JuniorPrograms";
-import { juniorHero, COACHES, FORMS, FITNESS } from "@/lib/site";
+import { juniorHero, COACHES, FORMS, FITNESS, JUNIOR_GYM_PACKS } from "@/lib/site";
 
 export const metadata = {
   title: "Junior Golf — Beginner, Intermediate & Elite Programs",
@@ -99,6 +99,17 @@ export default function Junior() {
               <p style={{ marginTop: 18 }}>
                 <a href={FITNESS.bookUrl} target="_blank" rel="noopener" className="btn btn-primary">Book a gym session →</a>{" "}
                 <Link href="/fitness" className="btn btn-ghost">About the program →</Link>
+              </p>
+              <p style={{ marginTop: 14, color: "var(--bone-dim)" }}>
+                Prefer to prepay? Junior Gym Packages with James:{" "}
+                {JUNIOR_GYM_PACKS.map((k, i) => (
+                  <span key={k.label}>
+                    {i > 0 && " · "}
+                    <a href={k.url} target="_blank" rel="noopener" style={{ color: "var(--gold-bright)", fontWeight: 700, whiteSpace: "nowrap" }}>
+                      {k.label} →
+                    </a>
+                  </span>
+                ))}
               </p>
             </div>
             <div className="lb" style={{ background: "var(--green-800)", borderColor: "rgba(246,242,234,.12)" }}>
