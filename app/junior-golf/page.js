@@ -90,7 +90,7 @@ export default function Junior() {
               ))}
               <p style={{ color: "var(--bone-dim)" }}>
                 Speed, mobility, and a body that can hold the swing. High school groups are capped at five
-                athletes and run 60 minutes. Junior Movers is play-based athletic development for ages 8–12,
+                athletes and run 60 minutes. Junior Movers is play-based athletic development for ages 7–12,
                 no assessment required.
               </p>
               <p style={{ color: "var(--bone-dim)" }}>
@@ -102,7 +102,7 @@ export default function Junior() {
               </p>
               <div className="jr-gym-buy">
                 <span className="eyebrow">Buy online · no assessment needed</span>
-                <h4>Junior Gym Packages</h4>
+                <h4>Junior Movers Gym Package (ages 7–12)</h4>
                 <p>
                   Junior athletes can start right away. Buy a package online, then come to any junior gym
                   session with James. No evaluation is required first.

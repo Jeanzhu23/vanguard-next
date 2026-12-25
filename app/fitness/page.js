@@ -148,7 +148,7 @@ export default function Fitness() {
               </p>
             </div>
             <div className="card" style={{ borderLeft: "3px solid var(--gold)" }}>
-              <span className="eyebrow">Ages 8–12</span>
+              <span className="eyebrow">Ages 7–12</span>
               <h3 style={{ margin: "12px 0 8px" }}>{F.pricing.juniorMovers.title}</h3>
               <p>{F.pricing.juniorMovers.copy}</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "16px 0 0" }}>
