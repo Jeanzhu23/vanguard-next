@@ -100,17 +100,21 @@ export default function Junior() {
                 <a href={FITNESS.bookUrl} target="_blank" rel="noopener" className="btn btn-primary">Book a gym session →</a>{" "}
                 <Link href="/fitness" className="btn btn-ghost">About the program →</Link>
               </p>
-              <p style={{ marginTop: 14, color: "var(--bone-dim)" }}>
-                Prefer to prepay? Junior Gym Packages with James:{" "}
-                {JUNIOR_GYM_PACKS.map((k, i) => (
-                  <span key={k.label}>
-                    {i > 0 && " · "}
-                    <a href={k.url} target="_blank" rel="noopener" style={{ color: "var(--gold-bright)", fontWeight: 700, whiteSpace: "nowrap" }}>
-                      {k.label} →
+              <div className="jr-gym-buy">
+                <span className="eyebrow">Buy online · no assessment needed</span>
+                <h4>Junior Gym Packages</h4>
+                <p>
+                  Junior athletes can start right away. Buy a package online, then come to any junior gym
+                  session with James. No evaluation is required first.
+                </p>
+                <div className="jr-gym-buy-btns">
+                  {JUNIOR_GYM_PACKS.map((k) => (
+                    <a key={k.label} href={k.url} target="_blank" rel="noopener" className="btn btn-primary">
+                      Buy {k.label} →
                     </a>
-                  </span>
-                ))}
-              </p>
+                  ))}
+                </div>
+              </div>
             </div>
             <div className="lb" style={{ background: "var(--green-800)", borderColor: "rgba(246,242,234,.12)" }}>
               {FITNESS.schedule.rows.map((r, i) => (
