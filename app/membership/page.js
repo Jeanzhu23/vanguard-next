@@ -99,6 +99,10 @@ export default function Membership() {
           <p style={{ textAlign: "center", marginTop: 22 }}>
             <a href={GIFT_CARDS} target="_blank" rel="noopener" className="btn btn-ghost">Buy a gift card →</a>
           </p>
+          <p style={{ textAlign: "center", marginTop: 10, fontSize: 14, color: "var(--bone-dim)" }}>
+            Gift cards can be used for simulator time, packs, lessons, clinics, programs, events, and snacks.
+            They can&rsquo;t be used for membership dues.
+          </p>
         </div>
       </section>
 

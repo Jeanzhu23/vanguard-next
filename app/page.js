@@ -127,8 +127,8 @@ export default function Home() {
             <h2>The easiest gift for the golfer on your list.</h2>
             <p>
               Still shopping? A Vanguard e-gift card is done in two minutes and lands in their inbox
-              instantly — good for simulator time, lessons, clinics, leagues, and memberships.
-              Any amount, no shipping, no expiry.
+              instantly — good for simulator time, lessons and group lessons, clinics, programs,
+              events, and snacks. Any amount, no shipping, no expiry.
             </p>
             <ul className="gift-ideas">
               <li><strong>$60</strong> — an hour on TrackMan</li>
@@ -136,7 +136,7 @@ export default function Home() {
               <li><strong>$300</strong> — a 5-hour simulator pack</li>
             </ul>
             <a href={GIFT_CARDS} target="_blank" rel="noopener" className="btn btn-primary">Buy a gift card →</a>
-            <p className="gift-fine">Delivered instantly — even on Christmas morning.</p>
+            <p className="gift-fine">Delivered instantly by email. Gift cards can&rsquo;t be used for membership dues, which are billed monthly.</p>
           </div>
           <a href={GIFT_CARDS} target="_blank" rel="noopener" className="gift-card" aria-label="Buy a Vanguard gift card">
             <span className="gift-card-badge"><GiftIcon size={12} /> Holiday favorite</span>

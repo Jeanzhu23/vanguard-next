@@ -44,7 +44,9 @@ export default function Terms() {
           <h2>4. Simulator packages &amp; gift cards</h2>
           <p>Prepaid simulator packages are non-refundable and valid for one year from the date of
           purchase. Unused hours expire at the end of that period and are not redeemable for cash.
-          Gift cards are non-refundable and not redeemable for cash except where required by law.</p>
+          Gift cards are non-refundable and not redeemable for cash except where required by law.
+          Gift cards may be used for simulator time, packages, lessons, clinics, programs, events,
+          and food and beverage. They cannot be applied to membership dues or other recurring charges.</p>
 
           <h2>5. Cancellations &amp; refunds</h2>
           <p>Please cancel or reschedule bookings in advance so the time can be released to others.
